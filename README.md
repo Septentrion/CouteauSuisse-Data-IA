@@ -33,5 +33,5 @@ Assez proches dans leurs fondements théoriques des graphes, les outils du web s
 
 Les schémas de ce type de formalisme sont appelés des « ontologies », et ont de très bonnes propriétés de souplesse d'utilisation, d'extension, de fusion. Ces ontologies ont pour vocation d'être ouvertes et sont donc très adaptés au web, où divers sites ou applications peuvent partager modèles et connaissances.
 
-On utilise généralement l'éditeur Protégé pour manipuler ce formlalisme
+On utilise généralement l'éditeur Protégé pour manipuler ce formalisme
 
