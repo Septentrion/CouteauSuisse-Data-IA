@@ -1,0 +1,17 @@
+@prefix ex:     <http://example.org/biblio/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# Livre sans titre
+ex:livre4 a schema:Book ;
+    schema:datePublished "1885"^^xsd:gYear ;
+    schema:author ex:zola .
+
+# Date mal typée (chaîne au lieu de xsd:gYear)
+ex:livre5 a schema:Book ;
+    schema:name "Germinal"@fr ;
+    schema:datePublished "1862-13" ;
+    schema:author ex:zola .
+
+ex:zola a schema:Person ;
+    schema:name "Émile Zola" .

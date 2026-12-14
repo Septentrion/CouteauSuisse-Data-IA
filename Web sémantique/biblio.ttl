@@ -1,0 +1,32 @@
+@prefix ex:     <http://example.org/biblio/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix wd:     <http://www.wikidata.org/entity/> .
+
+ex:livre1 a schema:Book ;
+    schema:name "Les Misérables"@fr ;
+    schema:datePublished "1862"^^xsd:gYear ;
+    schema:author ex:hugo .
+
+ex:livre2 a schema:Book ;
+    schema:name "Notre-Dame de Paris"@fr ;
+    schema:datePublished "1831"^^xsd:gYear ;
+    schema:author ex:hugo .
+
+ex:livre3 a schema:Book ;
+    schema:name "L'Étranger"@fr ;
+    schema:datePublished "1942"^^xsd:gYear ;
+    schema:author ex:camus ;
+    schema:publisher ex:gallimard .
+
+ex:hugo a schema:Person ;
+    schema:name "Victor Hugo" ;
+    owl:sameAs wd:Q535 .
+
+ex:camus a schema:Person ;
+    schema:name "Albert Camus" ;
+    owl:sameAs wd:Q34670 .
+
+ex:gallimard a schema:Organization ;
+    schema:name "Gallimard" .

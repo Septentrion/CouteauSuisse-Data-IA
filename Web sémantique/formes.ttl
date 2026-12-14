@@ -1,0 +1,20 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix ex:     <http://example.org/biblio/> .
+@prefix schema: <https://schema.org/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+ex:LivreShape a sh:NodeShape ;
+  sh:targetClass schema:Book ;
+  sh:property [
+    sh:path     schema:name ;
+    sh:minCount 1 ;
+    sh:datatype rdf:langString ] ;
+  sh:property [
+    sh:path     schema:author ;
+    sh:minCount 1 ;
+    sh:class    schema:Person ] ;
+  sh:property [
+    sh:path     schema:datePublished ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:gYear ] .

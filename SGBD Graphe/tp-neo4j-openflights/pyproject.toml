@@ -1,0 +1,32 @@
+[project]
+name = "tp-neo4j-openflights"
+version = "1.0.0"
+description = "TP bases de données graphe : Neo4j, Cypher et Python sur OpenFlights"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "neo4j>=6",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "networkx>=3.3",
+    "jupyterlab>=4.2",
+]
+
+[dependency-groups]
+# Partie 9 (IA générative) : à installer avec `uv sync --group ia`
+ia = [
+    "sentence-transformers>=3",
+    "torch>=2.4",
+    "openai>=1.40",
+    "neo4j-graphrag[sentence-transformers]>=1.5",
+]
+
+# Sous Linux, PyTorch est pris sur l'index « CPU seulement » : quelques centaines de Mo
+# au lieu de plusieurs Go de bibliothèques CUDA inutiles pour ce TP.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
