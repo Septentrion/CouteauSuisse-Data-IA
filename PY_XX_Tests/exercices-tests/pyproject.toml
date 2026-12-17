@@ -1,0 +1,35 @@
+[project]
+name = "exercices-tests"
+version = "0.1.0"
+description = "Exercices du cours : tests automatisés en Python (fil rouge météo)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "scikit-learn>=1.10.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "meteo"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "hypothesis>=6.173.2",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.17.0",
+    "pytest-playwright>=0.10.0",
+    "respx>=0.23.1",
+    "time-machine>=3.6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --import-mode=importlib"

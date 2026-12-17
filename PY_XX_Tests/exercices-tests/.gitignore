@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Environnement virtuel créé par uv
+.venv
+
+# Artefacts de test et d'exécution
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+.hypothesis/
+.ipynb_checkpoints/

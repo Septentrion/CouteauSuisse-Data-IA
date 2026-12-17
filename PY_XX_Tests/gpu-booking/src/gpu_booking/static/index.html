@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>GPU Booking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1d2433; }
+    h1 { margin-bottom: .2rem; }
+    .sous-titre { color: #5a6475; margin-top: 0; }
+    form { display: grid; grid-template-columns: 8rem 1fr; gap: .6rem 1rem; align-items: center;
+           background: #eef4fd; padding: 1.2rem; border-radius: .6rem; }
+    input, select, button { font: inherit; padding: .35rem .5rem; }
+    button { cursor: pointer; border: 0; border-radius: .4rem; background: #2f5fb3; color: white; }
+    form button { grid-column: 2; justify-self: start; }
+    #message { min-height: 1.5rem; margin: 1rem 0; font-weight: 600; }
+    #message.erreur { color: #b3261e; }
+    #message.succes { color: #1d7a3a; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .4rem; border-bottom: 1px solid #d6dce6; }
+    td button { background: #b3261e; padding: .2rem .6rem; }
+  </style>
+</head>
+<body>
+  <h1>GPU Booking</h1>
+  <p class="sous-titre">Réservez un créneau sur les GPU du labo (1 h à 8 h, alignés sur l'heure).</p>
+
+  <form id="formulaire">
+    <label for="utilisateur">Utilisateur</label>
+    <input id="utilisateur" name="utilisateur" required>
+
+    <label for="gpu">GPU</label>
+    <select id="gpu" name="gpu"></select>
+
+    <label for="debut">Début</label>
+    <input id="debut" name="debut" type="datetime-local" step="3600" required>
+
+    <label for="fin">Fin</label>
+    <input id="fin" name="fin" type="datetime-local" step="3600" required>
+
+    <button type="submit">Réserver</button>
+  </form>
+
+  <p id="message" role="status"></p>
+
+  <h2>Mes réservations</h2>
+  <table>
+    <thead><tr><th>N°</th><th>GPU</th><th>Début</th><th>Fin</th><th>Coût</th><th></th></tr></thead>
+    <tbody id="reservations"></tbody>
+  </table>
+
+  <script>
+    const message = document.getElementById("message");
+    const utilisateur = document.getElementById("utilisateur");
+
+    function afficher(texte, classe) {
+      message.textContent = texte;
+      message.className = classe;
+    }
+
+    function format(iso) {
+      return iso.replace("T", " ").slice(0, 16);
+    }
+
+    async function chargerGpus() {
+      const gpus = await (await fetch("/gpus")).json();
+      document.getElementById("gpu").innerHTML = gpus
+        .map(g => `<option value="${g.id}">${g.id} (${g.modele}, ${g.tarif_horaire.toFixed(2)} €/h)</option>`)
+        .join("");
+    }
+
+    async function chargerReservations() {
+      const corps = document.getElementById("reservations");
+      if (!utilisateur.value) { corps.innerHTML = ""; return; }
+      const url = "/reservations?utilisateur=" + encodeURIComponent(utilisateur.value);
+      const liste = await (await fetch(url)).json();
+      corps.innerHTML = liste.map(r => `
+        <tr>
+          <td>${r.id}</td><td>${r.gpu_id}</td><td>${format(r.debut)}</td><td>${format(r.fin)}</td>
+          <td>${r.cout.toFixed(2)} €</td>
+          <td><button data-id="${r.id}" aria-label="Annuler la réservation ${r.id}">Annuler</button></td>
+        </tr>`).join("");
+    }
+
+    async function detailErreur(reponse) {
+      const corps = await reponse.json();
+      return typeof corps.detail === "string" ? corps.detail : "requête invalide";
+    }
+
+    document.getElementById("formulaire").addEventListener("submit", async (evt) => {
+      evt.preventDefault();
+      const demande = {
+        utilisateur: utilisateur.value,
+        gpu_id: document.getElementById("gpu").value,
+        debut: document.getElementById("debut").value,
+        fin: document.getElementById("fin").value,
+      };
+      const reponse = await fetch("/reservations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(demande),
+      });
+      if (reponse.ok) {
+        const r = await reponse.json();
+        afficher(`Réservation n° ${r.id} confirmée (${r.cout.toFixed(2)} €)`, "succes");
+      } else {
+        afficher("Erreur : " + await detailErreur(reponse), "erreur");
+      }
+      await chargerReservations();
+    });
+
+    document.getElementById("reservations").addEventListener("click", async (evt) => {
+      const id = evt.target.dataset.id;
+      if (!id) return;
+      const reponse = await fetch("/reservations/" + id, { method: "DELETE" });
+      if (reponse.ok) {
+        afficher(`Réservation n° ${id} annulée`, "succes");
+      } else {
+        afficher("Erreur : " + await detailErreur(reponse), "erreur");
+      }
+      await chargerReservations();
+    });
+
+    utilisateur.addEventListener("change", chargerReservations);
+    chargerGpus();
+  </script>
+</body>
+</html>
