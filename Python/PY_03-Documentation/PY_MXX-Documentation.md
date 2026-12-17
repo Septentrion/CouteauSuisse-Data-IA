@@ -106,7 +106,9 @@ Une *docstring* est une **chaîne littérale placée en première instruction** 
 
 ```python
 def dire_bonjour(nom: str) -> str:
-    """Renvoie une formule de salutation pour `nom`."""
+    """
+    Renvoie une formule de salutation pour `nom`.
+    """
     return f"Bonjour {nom} !"
 
 >>> dire_bonjour.__doc__
@@ -270,6 +272,9 @@ def normaliser(x: list[float], methode: str = "minmax") -> list[float]:
     Examples:
         >>> normaliser([0, 5, 10])
         [0.0, 0.5, 1.0]
+
+        >>> normaliser([0, 5, 10, 20], "minmax")
+        [0.0, 0.25, 0.5, 1]
     """
 ```
 
